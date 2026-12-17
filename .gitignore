@@ -1,0 +1,24 @@
+# --- Secrets : NE JAMAIS mettre dans l'historique ---
+appli-android/signature/
+*.jks
+*.keystore
+signature.properties
+
+# --- Fichiers fabriqués automatiquement (on peut toujours les refaire) ---
+appli-android/.gradle/
+appli-android/build/
+appli-android/app/build/
+appli-android/.kotlin/
+appli-android/local.properties
+appli-android/.idea/
+*.apk
+
+# --- Mac ---
+.DS_Store
+
+# --- Firebase ---
+appli-android/app/google-services*.json
+
+# --- Secrets du serveur ---
+.env*
+.dev.vars

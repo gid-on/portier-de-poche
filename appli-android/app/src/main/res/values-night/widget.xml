@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_fond">#1E2323</color>
+    <color name="widget_texte">#E6ECEA</color>
+    <color name="widget_gris">#ACB5B3</color>
+    <color name="widget_attente">#3A3120</color>
+    <color name="widget_bord_attente">#B08A2E</color>
+    <color name="widget_ouvrir">#3B6C9E</color>
+</resources>

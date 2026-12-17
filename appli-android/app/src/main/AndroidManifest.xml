@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
+
+    <!-- Position : nécessaire pour CHERCHER la serrure (couplage, une seule fois). La serrure Nuki
+         s'annonce peut-être comme une « balise » (iBeacon) : avec « neverForLocation », Android
+         pourrait la cacher de la recherche. On garde donc la position, demandée seulement au couplage.
+         Ouvrir la porte (connexion par adresse) n'en a jamais besoin. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Android 12 et plus -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Internet : recevoir les alertes (Firebase) et envoyer « porte ouverte » / « J'arrive » au serveur (HTTPS). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- « Ne jamais endormir l'appli » : bouton de l'accueil, pour que les alertes arrivent sans retard. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Après un redémarrage : reprogrammer l'effacement des noms à 12 h. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Service de premier plan pendant l'échange Bluetooth (l'opération va au bout même si on quitte l'appli). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Pendant la sonnerie (45 s au plus) : le processeur reste éveillé, écran éteint compris. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Cacher les fenêtres d'autres applis posées par-dessus nos écrans (Android 12+). -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+    <!-- Bouton « Entrer » par-dessus la vidéo Imou. Le praticien l'autorise lui-même dans les réglages. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Sonnette Imou : savoir si l'appli Imou Life est installée, et pouvoir l'ouvrir. -->
+    <queries>
+        <package android:name="com.mm.android.smartlifeiot" />
+    </queries>
+
+    <application
+        android:label="@string/nom_appli"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/aucune_sauvegarde"
+        android:enableOnBackInvokedCallback="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.PorteCabinet">
+        <!-- Enregistreur de plantage : démarré avant tout le reste (même Firebase). -->
+        <provider
+            android:name=".GardePlantage"
+            android:authorities="${applicationId}.gardeplantage"
+            android:exported="false"
+            android:initOrder="1000" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|fontScale|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Écran plein « Quelqu'un attend » (comme un appel). Privé : seules nos notifications l'ouvrent. -->
+        <activity
+            android:name=".AlerteActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|fontScale|keyboardHidden" />
+
+        <!-- Panneau « Maintenir pour ouvrir » du widget. Privé : seul le widget de l'appli l'ouvre. -->
+        <activity
+            android:name=".OuvrirRapideActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.PorteCabinet.Panneau"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|fontScale|keyboardHidden" />
+
+        <!-- Icône « Ouvrir la porte » : pour la barre latérale Samsung ou l'écran d'accueil. La toucher ouvre la
+             porte tout de suite si quelqu'un vient d'arriver et que le téléphone est déverrouillé ; sinon, il faut maintenir. -->
+        <activity-alias
+            android:name=".IconeOuvrir"
+            android:targetActivity=".OuvrirRapideActivity"
+            android:exported="true"
+            android:icon="@mipmap/ic_ouvrir"
+            android:roundIcon="@mipmap/ic_ouvrir"
+            android:label="@string/nom_icone_ouvrir">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Réception des alertes chiffrées (Firebase). Seul Firebase peut l'appeler. -->
+        <service
+            android:name=".ServiceAlertes"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ServiceOperation"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Pendant la sonnerie d'appel : empêche Android de geler l'appli (photos et arrêt du son). -->
+        <service
+            android:name=".ServiceAppel"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
+        <!-- Effacement des noms au bout de 12 h, même appli fermée (réveil interne, non exporté). -->
+        <receiver android:name=".PurgeAlertes" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Widget de l'écran d'accueil. « exported » est exigé par Android pour recevoir les mises
+             à jour du lanceur ; il ne fait que redessiner le widget. -->
+        <receiver
+            android:name=".WidgetPorte"
+            android:exported="true"
+            android:label="Ma porte">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_porte_info" />
+        </receiver>
+
+        <!-- Bouton « Ouvrir la porte » du menu rapide (à ajouter soi-même dans le menu). -->
+        <service
+            android:name=".TuileOuvrir"
+            android:exported="true"
+            android:label="Ouvrir la porte"
+            android:icon="@drawable/ic_tuile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

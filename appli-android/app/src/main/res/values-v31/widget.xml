@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ : arrondi choisi par Samsung (One UI) ; les couleurs restent celles de l'appli. -->
+<resources>
+    <dimen name="widget_rayon">@android:dimen/system_app_widget_background_radius</dimen>
+</resources>

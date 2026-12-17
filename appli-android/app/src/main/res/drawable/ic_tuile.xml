@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bouton « Ouvrir la porte » du menu rapide : même cadenas, cadré serré (24 dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="56" android:viewportHeight="56">
+    <group android:translateX="-26" android:translateY="-27">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round"
+            android:fillColor="#00000000"
+            android:pathData="M42,51 L42,39 A11,11 0 0 1 64,39 L64,42" />
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+            android:pathData="M38,50 L70,50 Q74,50 74,54 L74,76 Q74,80 70,80 L38,80 Q34,80 34,76 L34,54 Q34,50 38,50 Z M54,59 A4,4 0 1 0 54.01,59 Z M52.2,64 L51.5,72 L56.5,72 L55.8,64 Z" />
+    </group>
+</vector>

@@ -1,0 +1,339 @@
+{
+ "_lisezmoi": [
+  "Contrat entre le serveur (cloudflare-worker.js) et l'appli (Alertes.kt, CryptoAlertes.kt).",
+  "Lu par les DEUX suites de tests : node serveur/serveur.test.mjs et ContratMessagesTest (appli).",
+  "Changer une règle d'un seul côté fait échouer les tests : changer ce fichier ET les deux côtés.",
+  "« sonnettes » : message du cloud Imou (appui sur la sonnette) → alerte envoyée à l'appli. « imouIgnores » : messages Imou qui ne doivent JAMAIS faire sonner."
+ ],
+ "arrivees": [
+  {
+   "cas": "rendez-vous en arabe",
+   "formulaire": {
+    "motif": "rdv",
+    "nom": "Marie Dupont",
+    "langue": "ar"
+   },
+   "message": {
+    "motif": "rdv",
+    "nom": "Marie Dupont",
+    "tel": "",
+    "langue": "ar"
+   }
+  },
+  {
+   "cas": "demande avec numéro à espaces, espaces en trop dans le nom",
+   "formulaire": {
+    "motif": "demande",
+    "nom": "  Zoé   Ünal ",
+    "tel": "06 12 34 56 78",
+    "langue": "ro"
+   },
+   "message": {
+    "motif": "demande",
+    "nom": "Zoé Ünal",
+    "tel": "0612345678",
+    "langue": "ro"
+   }
+  },
+  {
+   "cas": "numéro international avec séparateurs, français non noté",
+   "formulaire": {
+    "motif": "demande",
+    "nom": "Ali",
+    "tel": "+33 6.12-34(56)78",
+    "langue": "fr"
+   },
+   "message": {
+    "motif": "demande",
+    "nom": "Ali",
+    "tel": "+33612345678",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "facteur : jamais de nom",
+   "formulaire": {
+    "motif": "facteur",
+    "nom": "Jean"
+   },
+   "message": {
+    "motif": "facteur",
+    "nom": "",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "nom avec contrôle, < >, espaces insécables ; langue inconnue",
+   "formulaire": {
+    "motif": "rdv",
+    "nom": "  Ali  Ben\u0007 <x>  ",
+    "langue": "klingon"
+   },
+   "message": {
+    "motif": "rdv",
+    "nom": "Ali Ben x",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "numéro seulement pour une demande de rendez-vous",
+   "formulaire": {
+    "motif": "rdv",
+    "nom": "Léa",
+    "tel": "0612345678",
+    "langue": "en"
+   },
+   "message": {
+    "motif": "rdv",
+    "nom": "Léa",
+    "tel": "",
+    "langue": "en"
+   }
+  },
+  {
+   "cas": "nom coupé à 60 caractères",
+   "formulaire": {
+    "motif": "rdv",
+    "nom": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "message": {
+    "motif": "rdv",
+    "nom": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tel": "",
+    "langue": ""
+   }
+  }
+ ],
+ "arriveesRefuseesParLeServeur": [
+  {
+   "cas": "nom vide",
+   "formulaire": {
+    "motif": "rdv",
+    "nom": "   "
+   },
+   "code": "nom manquant"
+  },
+  {
+   "cas": "nom vide après nettoyage",
+   "formulaire": {
+    "motif": "rdv",
+    "nom": "<>\u0001"
+   },
+   "code": "nom manquant"
+  },
+  {
+   "cas": "motif inconnu",
+   "formulaire": {
+    "motif": "ouvrir",
+    "nom": "X"
+   },
+   "code": "motif inconnu"
+  },
+  {
+   "cas": "numéro piégé",
+   "formulaire": {
+    "motif": "demande",
+    "nom": "X",
+    "tel": "06;x=1"
+   },
+   "code": "numéro invalide"
+  },
+  {
+   "cas": "numéro trop court (7 chiffres)",
+   "formulaire": {
+    "motif": "demande",
+    "nom": "X",
+    "tel": "0601020"
+   },
+   "code": "numéro invalide"
+  }
+ ],
+ "messagesRefusesParLAppli": [
+  {
+   "cas": "identifiant douteux",
+   "message": {
+    "id": "../x",
+    "motif": "rdv",
+    "nom": "X",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "identifiant en majuscules",
+   "message": {
+    "id": "0123456789ABCDEF0123456789ABCDEF",
+    "motif": "rdv",
+    "nom": "X",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "identifiant trop court",
+   "message": {
+    "id": "0123456789abcdef0123456789abcde",
+    "motif": "rdv",
+    "nom": "X",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "motif inconnu",
+   "message": {
+    "id": "0123456789abcdef0123456789abcdef",
+    "motif": "ouvrir",
+    "nom": "X",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "nom vide",
+   "message": {
+    "id": "0123456789abcdef0123456789abcdef",
+    "motif": "rdv",
+    "nom": "  ",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "message trop vieux (rejeu)",
+   "message": {
+    "id": "0123456789abcdef0123456789abcdef",
+    "motif": "rdv",
+    "nom": "X",
+    "tel": "",
+    "langue": ""
+   },
+   "ageMinutes": 31
+  }
+ ],
+ "messageAccepteRecent": {
+  "cas": "message de 29 minutes : encore accepté",
+  "message": {
+   "id": "0123456789abcdef0123456789abcdef",
+   "motif": "rdv",
+   "nom": "X",
+   "tel": "",
+   "langue": ""
+  },
+  "ageMinutes": 29
+ },
+ "chiffrement": {
+  "cas": "message fabriqué par le vrai code du serveur pour la clé fixe 07 07 … 07",
+  "priveeTelephone": "0707070707070707070707070707070707070707070707070707070707070707",
+  "publiqueTelephone": "E75P6uryBMf9M1j8nAByGIHRdCeBKCJ+xnTzf3/pe20=",
+  "type": "alerte",
+  "e": "g3WbwZQQzFSDxGsKRsIYW/4l7NNzN90HGP5PfZrduwg=",
+  "n": "HI+lxutSxyZkNE9q",
+  "c": "iIhKTsUgr/AZ7+9ap6/6vspGCqgwC59vFFAXeY5Hj/C1yEpxtKoQfTL2w8UB4SJRC88atIwtDROsvSiilLYwIHIzJZDSRWC4/WlfNK8ryUjg3e9u5eeQ3fogZpCheLwUtTjF2AO6ioLNRDrl8/J4cQrqDFhltkob0rFdpqU1LNMCe4ivTOAHt3SWaXg2pEd97HcJ",
+  "clair": "{\"id\":\"0123456789abcdef0123456789abcdef\",\"motif\":\"demande\",\"nom\":\"Zoé Ünal\",\"tel\":\"+33612345678\",\"langue\":\"ro\",\"t\":1764493200000}"
+ },
+ "sonnettes": [
+  {
+   "cas": "appui sur la sonnette (format actuel)",
+   "imou": {
+    "msgType": "call.session.called",
+    "deviceId": "TESTIPC000012345",
+    "productId": "56WGTET2",
+    "outputData": {
+     "modeType": "3",
+     "index": 0,
+     "callId": "exemple",
+     "type": "2",
+     "desc": "",
+     "shareLinkTalk": "0"
+    },
+    "time": 1673406989,
+    "localTime": "20230111T111629",
+    "alarmId": "116257862023505",
+    "thumbUrl": "https://example.imou.com/pic/thumb.jpg"
+   },
+   "message": {
+    "motif": "sonnette",
+    "nom": "",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "ancien format callBellEvent",
+   "imou": {
+    "msgType": "callBellEvent",
+    "deviceId": "TESTIPC000012345",
+    "time": 1673406989,
+    "picUrlArray": [
+     "https://example.imou.com/pic/frame1.jpg"
+    ]
+   },
+   "message": {
+    "motif": "sonnette",
+    "nom": "",
+    "tel": "",
+    "langue": ""
+   }
+  },
+  {
+   "cas": "appel sans réponse (Doorbell 3 : seul message reçu à l'appui, 30 s après)",
+   "imou": {
+    "msgType": "call.session.refused",
+    "deviceId": "TESTIPC000012345",
+    "channelId": "0",
+    "labelType": "callAlarm",
+    "outputData": {
+     "modeType": 1,
+     "index": 0,
+     "type": 1,
+     "desc": "",
+     "forwardSeconds": 37
+    },
+    "time": 1673406989,
+    "thumbUrl": "https://example.imou.com/pic/thumb.jpg",
+    "picUrlArray": [
+     "https://example.imou.com/pic/frame1.jpg"
+    ]
+   },
+   "message": {
+    "motif": "sonnette",
+    "nom": "",
+    "tel": "",
+    "langue": ""
+   }
+  }
+ ],
+ "imouIgnores": [
+  {
+   "cas": "mouvement détecté",
+   "imou": {
+    "msgType": "human",
+    "deviceId": "TESTIPC000012345",
+    "time": 1673406989,
+    "thumbUrl": "https://example.imou.com/pic/thumb.jpg"
+   }
+  },
+  {
+   "cas": "ouverture de porte d'interphone (modeType 4)",
+   "imou": {
+    "msgType": "call.session.called",
+    "outputData": {
+     "modeType": "4",
+     "type": "1"
+    },
+    "time": 1673406989
+   }
+  },
+  {
+   "cas": "appareil hors ligne",
+   "imou": {
+    "msgType": "deviceStatus",
+    "deviceId": "TESTIPC000012345",
+    "time": 1673406989
+   }
+  }
+ ]
+}

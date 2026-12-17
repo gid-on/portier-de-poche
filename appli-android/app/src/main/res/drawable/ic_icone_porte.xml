@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône de l'appli (premier plan) : porte entrouverte, lumière chaude.
+     Zone sûre : cercle central de rayon 33. Source : appli-android/icone/icone.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- lumière dans l'ouverture -->
+    <path android:pathData="M41,33 H67 V77 H41 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="54" android:startY="33" android:endX="54" android:endY="77"
+                android:startColor="#FFFFE9A8" android:endColor="#FFFFC24D" />
+        </aapt:attr>
+    </path>
+    <!-- battant entrouvert -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M41,32.5 L56,37 L56,74.5 L41,77.5 Z" />
+    <!-- poignée -->
+    <path android:fillColor="#FF274B72" android:pathData="M54.3,57 A2.3,2.3 0 1 1 49.7,57 A2.3,2.3 0 1 1 54.3,57 Z" />
+    <!-- cadre -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4.5" android:fillColor="#00000000"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M38.5,78 V34 A4,4 0 0 1 42.5,30 H65.5 A4,4 0 0 1 69.5,34 V78" />
+    <!-- sol -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round"
+        android:pathData="M32,78.5 H76" />
+</vector>

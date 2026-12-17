@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Icône « Portier de poche » : porte entrouverte, lumière chaude à l'intérieur.
+       Grille d'icône adaptative Android : 108 × 108, zone sûre = cercle de rayon 33 au centre. -->
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5F8DBB"/>
+      <stop offset="1" stop-color="#274B72"/>
+    </linearGradient>
+    <linearGradient id="lumiere" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9A8"/>
+      <stop offset="1" stop-color="#FFC24D"/>
+    </linearGradient>
+  </defs>
+  <g id="arriere-plan"><rect width="108" height="108" fill="url(#fond)"/></g>
+  <g id="premier-plan">
+    <!-- ouverture de la porte : lumière -->
+    <path d="M41,33 H67 V77 H41 Z" fill="url(#lumiere)"/>
+    <!-- battant entrouvert (charnière à gauche) -->
+    <path d="M41,32.5 L56,37 L56,74.5 L41,77.5 Z" fill="#FFFFFF"/>
+    <!-- poignée -->
+    <circle cx="52" cy="57" r="2.3" fill="#274B72"/>
+    <!-- cadre -->
+    <path d="M38.5,78 V34 a4,4 0 0 1 4,-4 H65.5 a4,4 0 0 1 4,4 V78" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- sol -->
+    <path d="M32,78.5 H76" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

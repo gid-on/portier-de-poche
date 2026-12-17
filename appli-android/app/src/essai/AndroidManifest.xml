@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version de TEST seulement : déclenche une fausse sonnerie pour les essais automatiques (Test Lab). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".FausseSonnerieActivity" android:exported="true" android:taskAffinity="" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name=".SonActivity" android:exported="true" android:taskAffinity="" android:excludeFromRecents="true" />
+        <activity android:name=".ApercuActivity" android:exported="true" android:taskAffinity="" android:excludeFromRecents="true" />
+        <!-- Comme un message Firebase : aucun écran, l'appli est fermée. -->
+        <receiver android:name=".FausseReception" android:exported="true" />
+    </application>
+</manifest>

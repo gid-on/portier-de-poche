@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget « Porte » : couleurs fixes, comme l'appli. Android 12+ : arrondi du téléphone (voir values-v31). -->
+<resources>
+    <color name="widget_fond">#FFFFFF</color>
+    <color name="widget_texte">#17201E</color>
+    <color name="widget_gris">#55615E</color>
+    <color name="widget_attente">#FFF4D6</color>
+    <color name="widget_bord_attente">#E8B84A</color>
+    <color name="widget_ouvrir">#3B6C9E</color>
+    <dimen name="widget_rayon">24dp</dimen>
+    <string name="widget_etat">Serrure prête</string>
+    <string name="widget_personne">Personne n\'attend</string>
+    <string name="widget_ouvrir">Ouvrir</string>
+    <string name="widget_ouvrir_lecture">Ouvrir la porte</string>
+    <string name="widget_description">Voir qui attend et ouvrir la porte du cabinet</string>
+</resources>

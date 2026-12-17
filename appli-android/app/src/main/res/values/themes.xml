@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème système qui suit le mode clair / sombre du téléphone, sans barre de titre. -->
+    <style name="Theme.PorteCabinet" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <!-- Les touches du bas gardent la couleur de la page : pas de bande gris clair sur l'écran d'appel, toujours sombre. -->
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
