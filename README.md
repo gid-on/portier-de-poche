@@ -35,7 +35,7 @@ Dans tous ces métiers, aller ouvrir oblige à interrompre ce qu'on fait.
 4. Le téléphone envoie l'ordre à la serrure en Bluetooth, et la porte s'ouvre.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Sonnette vidéo<br>Imou] --> B[Cloud Imou]
     B --> C[Petit serveur<br>Cloudflare]
     C -- alerte chiffrée --> D[Firebase]

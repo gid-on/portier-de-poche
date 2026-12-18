@@ -8,7 +8,7 @@ Comptez une demi-journée. Il faut un ordinateur, un téléphone Android et la s
 Téléchargez d'abord le projet :
 
 ```bash
-git clone https://github.com/raphou31-rgb/portier-de-poche.git && cd portier-de-poche
+git clone https://github.com/gid-on/portier-de-poche.git && cd portier-de-poche
 ```
 
 Activez ensuite le garde-fou, qui refuse d'enregistrer une clé dans l'historique :
